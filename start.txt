@@ -1,0 +1,2 @@
+ cd cUserskhatiDesktopOmar-Tareq Capstonefrontend
+ npm run dev
