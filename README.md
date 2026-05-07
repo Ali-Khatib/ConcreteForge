@@ -1,107 +1,63 @@
-# Sustainable Low-Carbon Concrete Mix Optimizer (Capstone Prototype)
+# EcoMixAI - Sustainable Concrete Mix Optimization
 
-This project is a simple Python Streamlit app for:
-**"A Stochastic Optimization Framework for Sustainable Low-Carbon Concrete Mix Design."**
+EcoMixAI is an interactive decision-support app for comparing and selecting sustainable concrete mixes based on performance, carbon impact, and cost.
 
-The app:
-- Trains a `RandomForestRegressor` on the UCI Concrete Compressive Strength dataset.
-- Generates many random candidate concrete mixes.
-- Predicts compressive strength for each candidate.
-- Estimates CO2 and cost using simple material factors.
-- Recommends the best feasible mix based on user-selected priority.
+## What It Does
 
-## 1) Project Files
+- Set practical constraints for:
+  - Minimum compressive strength
+  - Maximum CO2 emissions
+  - Maximum cost
+  - Optimization strategy
+- Rank candidate concrete mixes by selected strategy:
+  - `Lowest CO2`
+  - `Lowest cost`
+  - `Highest strength`
+  - `Balanced` (weighted trade-off)
+- Explore outputs through:
+  - Recommended mix snapshot cards
+  - Optimization results table
+  - Composition and trade-off charts
 
-- `app.py` - Main Streamlit app (all logic in one file).
-- `requirements.txt` - Python dependencies.
-- `concrete_data.csv` - Dataset file (you need to place this in the project root).
+## Tech Stack
 
-## 2) Dataset
+- Frontend: React + Vite + Tailwind CSS + Recharts
+- Backend: Python (Flask app in `app.py`)
 
-Use the **Concrete Compressive Strength** dataset from the UCI Machine Learning Repository.
+## Project Structure
 
-Save the CSV file as:
+- `frontend/` - React UI
+- `app.py` - backend/server logic
+- `requirements.txt` - Python dependencies
+- `start.txt` - startup notes/command reference
 
-`concrete_data.csv`
+## Local Setup
 
-in the same folder as `app.py`.
-
-The app expects these input features:
-- Cement
-- Blast Furnace Slag
-- Fly Ash
-- Water
-- Superplasticizer
-- Coarse Aggregate
-- Fine Aggregate
-- Age
-
-Target:
-- Concrete compressive strength
-
-The app includes column name cleaning/mapping so common UCI column formats still work.
-
-## 3) Setup
-
-1. Create and activate a virtual environment (recommended):
-
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
-
-```bash
-.venv\Scripts\Activate.ps1
-```
-
-2. Install dependencies:
+### 1) Backend
 
 ```bash
 pip install -r requirements.txt
+python app.py
 ```
 
-## 4) Run the App
+### 2) Frontend
 
 ```bash
-streamlit run app.py
+cd frontend
+npm install
+npm run dev
 ```
 
-Then open the local URL shown in the terminal (usually `http://localhost:8501`).
+Then open the local URL shown by Vite (usually `http://localhost:5173`).
 
-## 5) How to Use
+## How to UseS
 
-In the sidebar, set:
-- Minimum required strength
-- Maximum allowed CO2
-- Maximum allowed cost
-- Priority:
-  - Lowest CO2
-  - Lowest Cost
-  - Best Balance
-- Number of random candidate mixes
+1. Open the app and scroll to **Constraint Inputs**.
+2. Enter your strength, CO2, and budget limits.
+3. Select an optimization strategy.
+4. Click **Recommend Mix**.
+5. Review ranked results and charts; click rows to inspect a specific mix.
 
-The app will:
-1. Train a Random Forest model.
-2. Generate random candidate mixes from realistic feature ranges (dataset min/max).
-3. Predict strength for each mix.
-4. Estimate CO2 and cost.
-5. Filter feasible mixes by your constraints.
-6. Recommend the best mix by selected priority.
+## Notes
 
-## 6) Outputs
-
-Dashboard outputs include:
-- Model performance (R2 and MAE on test set)
-- Best recommended mix
-- Predicted strength
-- Estimated CO2
-- Estimated cost
-- Table of top 10 feasible mixes
-- Scatter plot: CO2 vs cost (colored by predicted strength)
-
-## 7) Notes
-
-- This is a prototype for educational/capstone purposes.
-- Cost and emission factors are simplified assumptions.
-- The optimization is stochastic because candidate mixes are randomly generated.
+- UI includes scroll reveal transitions and interactive neon-green glass styling.
